@@ -4,6 +4,9 @@
   "description": "Parse resolv.conf files",
   "main": "./lib/index.js",
   "type": "module",
+  "files": [
+    "lib/*"
+  ],
   "scripts": {
     "test": "c8 node --test test/*.test.js",
     "lint": "eslint .",
