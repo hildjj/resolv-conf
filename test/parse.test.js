@@ -2,7 +2,7 @@ import {parse, parseFile} from '../lib/index.js';
 import {fileURLToPath} from 'node:url';
 import {ish} from './utils.js';
 import {parse as peggyParse} from '../lib/resolv.peg.js';
-import test from 'ava';
+import test from 'node:test';
 import {testPeggy} from '@peggyjs/coverage';
 
 const DEFAULTS = {
@@ -14,9 +14,9 @@ const DEFAULTS = {
 };
 
 test('parser errors', t => {
-  t.throws(() => peggyParse('', {startRule: 'foo'}));
-  t.throws(() => peggyParse('', {startRule: 'comment'}));
-  t.throws(() => peggyParse(':'));
+  t.assert.throws(() => peggyParse('', {startRule: 'foo'}));
+  t.assert.throws(() => peggyParse('', {startRule: 'comment'}));
+  t.assert.throws(() => peggyParse(':'));
 });
 
 test('empty', t => {
@@ -138,7 +138,7 @@ test('errors', t => {
   for (const e of [
     'port 70000',
   ]) {
-    t.throws(() => peggyParse(e));
+    t.assert.throws(() => peggyParse(e));
   }
   Error.stackTraceLimit = oldSTL;
 });
@@ -204,8 +204,8 @@ test('linux parseFile', async t => {
   ish(t, await parseFile(rc), {
     nameserver: ['10.1.1.1'],
   });
-  await t.throwsAsync(() => parseFile(' __ NO __ SUCH __ FILE'));
-  await t.throwsAsync(() => parseFile(new URL('bad.conf', import.meta.url)));
+  await t.assert.rejects(() => parseFile(' __ NO __ SUCH __ FILE'));
+  await t.assert.rejects(() => parseFile(new URL('bad.conf', import.meta.url)));
 });
 
 test('MacOS parseFile', async t => {
@@ -326,5 +326,4 @@ test('peggyTest', async t => {
       },
     },
   ]);
-  t.pass();
 });
