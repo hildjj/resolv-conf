@@ -1,33 +1,33 @@
 import {gather, maybeNum, resolv} from '../lib/defaults.js';
-import test from 'ava';
+import test from 'node:test';
 
 const origEnv = {...process.env};
 
-test.afterEach.always(() => {
+test.afterEach(() => {
   process.env = origEnv;
 });
 
 test('maybeNum', t => {
-  t.true(maybeNum(null));
-  t.true(maybeNum(undefined));
-  t.is(maybeNum('12'), 12);
-  t.is(maybeNum('zz'), 'zz');
+  t.assert.ok(maybeNum(null));
+  t.assert.ok(maybeNum(undefined));
+  t.assert.equal(maybeNum('12'), 12);
+  t.assert.equal(maybeNum('zz'), 'zz');
 });
 
 test('gather', t => {
-  t.deepEqual(gather([null]), {});
-  t.deepEqual(gather([{}]), {});
-  t.deepEqual(gather([{
+  t.assert.deepEqual(gather([null]), {});
+  t.assert.deepEqual(gather([{}]), {});
+  t.assert.deepEqual(gather([{
     '': true,
   }]), {});
-  t.deepEqual(gather([{
+  t.assert.deepEqual(gather([{
     foo: null,
   }]), {});
 });
 
 test('LOCALDOMAIN', t => {
   process.env.LOCALDOMAIN = '';
-  t.deepEqual(resolv({}), {
+  t.assert.deepEqual(resolv({}), {
     nameserver: ['127.0.0.1', '::1'],
     options: {
       ndots: 1,
@@ -40,7 +40,7 @@ test('LOCALDOMAIN', t => {
     search: [],
   });
   process.env.LOCALDOMAIN = 'baz bag';
-  t.deepEqual(resolv({
+  t.assert.deepEqual(resolv({
     search: ['boo'],
   }), {
     nameserver: ['127.0.0.1', '::1'],
@@ -58,7 +58,7 @@ test('LOCALDOMAIN', t => {
 
 test('RES_OPTIONS', t => {
   process.env.RES_OPTIONS = 'ndots:3 debug foo:no';
-  t.like(resolv({}), {
+  t.assert.partialDeepStrictEqual(resolv({}), {
     options: {
       ndots: 3,
       debug: true,

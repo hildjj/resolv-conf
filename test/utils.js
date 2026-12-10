@@ -85,12 +85,8 @@ export function ish(t, target, selector, dups = new WeakSet()) {
   // Clear it out on the way back down.  It's ok for the same object to
   // appear twice as peers, for example.
   dups.delete(selector);
-  if (t) {
-    if (success) {
-      t.pass();
-    } else {
-      t.fail(format(message, target, selector));
-    }
+  if (t && !success) {
+    t.fail(format(message, target, selector));
   }
   return success;
 }
