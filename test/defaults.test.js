@@ -1,4 +1,5 @@
 import {gather, maybeNum, resolv} from '../lib/defaults.js';
+import {parse} from '../lib/index.js';
 import test from 'node:test';
 
 const origEnv = {...process.env};
@@ -64,5 +65,16 @@ test('RES_OPTIONS', t => {
       debug: true,
       foo: 'no',
     },
+  });
+});
+
+test('normalize every dash in file and RES_OPTIONS names', t => {
+  process.env.RES_OPTIONS = 'no-aaaa custom-option:env-value';
+  const {options} = parse('options single-request-reopen custom-option:file');
+  t.assert.deepEqual(options, {
+    ndots: 1,
+    single_request_reopen: true,
+    no_aaaa: true,
+    custom_option: 'env-value',
   });
 });
