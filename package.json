@@ -29,6 +29,12 @@
   "homepage": "https://github.com/hildjj/resolv-conf",
   "bugs": "https://github.com/hildjj/resolv-conf/issues",
   "author": "Joe Hildebrand <joe-github@cursive.net>",
+  "contributors": [
+    {
+      "name": "latent-cartographer",
+      "url": "https://github.com/latent-cartographer"
+    }
+  ],
   "license": "MIT",
   "devDependencies": {
     "@cto.af/eslint-config": "^7.0.7",
